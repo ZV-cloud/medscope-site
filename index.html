@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MedScope - адаптивний сайт для відстеження медичних конференцій, FDA-новин, фарма-новинок і CLN2-досліджень." />
+    <meta name="theme-color" content="#edf2f0" />
+    <title>MedScope - медичні досягнення</title>
+    <style>
+:root {
+  color-scheme: light;
+  --bg: #edf2f0;
+  --ink: #17211f;
+  --muted: #66736f;
+  --panel: #fbfcfb;
+  --surface: #ffffff;
+  --soft: #eef5f2;
+  --line: #d6dedb;
+  --accent: #0f766e;
+  --accent-dark: #0b4f49;
+  --blue: #255f99;
+  --green: #527d56;
+  --rose: #a43f55;
+  --amber: #a96f18;
+  --shadow: 0 22px 55px rgba(23, 33, 31, 0.15);
+  --hero: linear-gradient(135deg, #e5f4f0 0%, #f9fbfa 76%);
+  --hero-glow: rgba(37, 95, 153, 0.2);
+}
+
+body[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111918;
+  --ink: #edf5f1;
+  --muted: #a7b7b2;
+  --panel: #17211f;
+  --surface: #1d2926;
+  --soft: #20332f;
+  --line: #334540;
+  --accent: #6fc7bb;
+  --accent-dark: #9ee2d8;
+  --blue: #9fc7f1;
+  --green: #a7d7a9;
+  --rose: #f1a6b6;
+  --amber: #efc27d;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  --hero: linear-gradient(135deg, #1e3430 0%, #17211f 78%);
+  --hero-glow: rgba(111, 199, 187, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(145deg, rgba(15, 118, 110, 0.14), transparent 42%),
+    linear-gradient(180deg, #f7faf8 0%, var(--bg) 100%);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+body[data-theme="dark"] {
+  background:
+    linear-gradient(145deg, rgba(111, 199, 187, 0.08), transparent 42%),
+    linear-gradient(180deg, #0d1312 0%, var(--bg) 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.phone {
+  display: grid;
+  place-items: start center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.screen {
+  width: min(100%, 1180px);
+  min-height: calc(100vh - 48px);
+  max-height: none;
+  overflow: hidden;
+  border: 1px solid rgba(214, 222, 219, 0.9);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  grid-template-areas:
+    "hero hero"
+    "search search"
+    "tabs content";
+}
+
+.hero {
+  grid-area: hero;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  padding: 28px 30px 22px;
+  background:
+    radial-gradient(circle at 88% 18%, var(--hero-glow), transparent 26%),
+    var(--hero);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent-dark);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: 56px;
+  line-height: 1.02;
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.live-badge,
+.tag,
+.type-pill {
+  align-self: start;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: var(--surface);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hero-actions {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.search-card {
+  grid-area: search;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px 12px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.13);
+}
+
+.chips,
+.filters,
+.switch-row,
+.section-head,
+.meta-row,
+.source-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chips {
+  flex-wrap: wrap;
+}
+
+.chip,
+.secondary,
+.icon {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 11px;
+  font-weight: 800;
+}
+
+.chip.active {
+  border-color: rgba(15, 118, 110, 0.4);
+  background: #e4f3ef;
+  color: var(--accent-dark);
+}
+
+.tabs {
+  display: grid;
+  grid-area: tabs;
+  align-content: start;
+  grid-template-columns: 1fr;
+  border-right: 1px solid var(--line);
+  border-bottom: 0;
+  border-top: 0;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  padding: 12px;
+}
+
+.tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 50px;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 850;
+  padding: 0 12px;
+}
+
+.tabs button span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.tabs button.active {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.view {
+  display: none;
+  grid-area: content;
+  overflow: auto;
+  padding: 20px;
+  max-height: calc(100vh - 198px);
+  scrollbar-gutter: stable;
+}
+
+.view.active {
+  display: block;
+}
+
+.switch-row,
+.section-head {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  padding: 4px;
+}
+
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.category-tabs button {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 850;
+}
+
+.category-tabs button.active {
+  border-color: rgba(15, 118, 110, 0.42);
+  background: #e4f3ef;
+  color: var(--accent-dark);
+}
+
+.segmented button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 850;
+}
+
+.segmented button.active {
+  background: var(--surface);
+  color: var(--accent-dark);
+  box-shadow: 0 6px 16px rgba(23, 33, 31, 0.1);
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 20px;
+}
+
+.filters {
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.filters label {
+  flex: 1;
+}
+
+.hint {
+  margin-bottom: 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--soft);
+  color: var(--accent-dark);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 13px;
+}
+
+.card.level-local {
+  border-left: 5px solid var(--green, #527d56);
+}
+
+.card.level-regional {
+  border-left: 5px solid var(--amber);
+}
+
+.card.level-international {
+  border-left: 5px solid var(--blue);
+}
+
+.card.level-pharma {
+  border-left: 5px solid var(--rose);
+}
+
+.updated-card {
+  border-color: rgba(164, 63, 85, 0.34);
+  border-left: 5px solid var(--rose);
+  background: color-mix(in srgb, var(--surface) 88%, var(--rose) 12%);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.meta-row,
+.source-row {
+  flex-wrap: wrap;
+}
+
+.tag {
+  border: 1px solid rgba(15, 118, 110, 0.2);
+  background: var(--soft);
+}
+
+.tag.pharma {
+  border-color: rgba(164, 63, 85, 0.24);
+  background: color-mix(in srgb, var(--surface) 84%, var(--rose) 16%);
+  color: var(--rose);
+}
+
+.tag.region {
+  border-color: rgba(37, 95, 153, 0.2);
+  background: color-mix(in srgb, var(--surface) 80%, var(--blue) 20%);
+  color: var(--blue);
+}
+
+.level-local .level-tag {
+  background: color-mix(in srgb, var(--surface) 82%, var(--green) 18%);
+  color: #3e6941;
+}
+
+.level-regional .level-tag {
+  background: color-mix(in srgb, var(--surface) 82%, var(--amber) 18%);
+  color: var(--amber);
+}
+
+.level-international .level-tag {
+  background: color-mix(in srgb, var(--surface) 80%, var(--blue) 20%);
+  color: var(--blue);
+}
+
+.level-pharma .level-tag,
+.tag.update {
+  background: #fff0f3;
+  color: var(--rose);
+}
+
+.date {
+  color: var(--accent-dark);
+  font-weight: 850;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-actions button {
+  flex: 1;
+  min-height: 38px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: color-mix(in srgb, var(--surface) 4%, #ffffff 96%);
+  font-weight: 850;
+}
+
+.card-actions.past-actions button:first-child {
+  border-color: var(--amber);
+  background: var(--surface);
+  color: var(--amber);
+}
+
+.card-actions .secondary {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(calc(100% - 32px), 760px);
+  max-height: 86vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 26px 80px rgba(23, 33, 31, 0.28);
+  padding: 18px;
+  z-index: 20;
+}
+
+.sheet.hidden {
+  display: none;
+}
+
+.close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.detail-block {
+  margin-top: 14px;
+}
+
+.detail-block h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.detail-block ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.detail-block a {
+  color: var(--accent-dark);
+  overflow-wrap: anywhere;
+}
+
+.source-link {
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+.paper {
+  display: grid;
+  gap: 9px;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--panel);
+}
+
+.paper h3 {
+  margin: 0;
+}
+
+.paper p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.compact-paper {
+  gap: 7px;
+}
+
+.plain-box {
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  padding: 11px 12px;
+  line-height: 1.45;
+}
+
+.plain-box.hidden,
+.hidden {
+  display: none;
+}
+
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 1020px) {
+  .phone {
+    padding: 16px;
+  }
+
+  .screen {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  h1 {
+    font-size: 44px;
+  }
+
+  .list {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .phone {
+    padding: 0;
+  }
+
+  .screen {
+    width: 100%;
+    min-height: 100vh;
+    max-height: 100vh;
+    border-width: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 18px 16px 14px;
+  }
+
+  .hero-actions {
+    gap: 6px;
+  }
+
+  .live-badge {
+    display: none;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .search-card {
+    grid-template-columns: 1fr;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .tabs {
+    order: 10;
+    grid-template-columns: repeat(5, 1fr);
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    padding: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .tabs button {
+    display: grid;
+    place-items: center;
+    gap: 3px;
+    min-height: 60px;
+    border-left: 0;
+    border-top: 3px solid transparent;
+    border-radius: 0;
+    font-size: 11px;
+    padding: 0 2px;
+  }
+
+  .view {
+    flex: 1;
+    max-height: none;
+    padding: 16px 16px 22px;
+  }
+
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet {
+    width: min(calc(100% - 24px), 430px);
+    bottom: 12px;
+    max-height: min(84vh, 680px);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    align-items: start;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .lead {
+    font-size: 15px;
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex: 0 0 auto;
+  }
+
+  .filters,
+  .switch-row,
+  .section-head {
+    align-items: stretch;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .switch-row {
+    gap: 10px;
+  }
+
+  .icon {
+    flex: 0 0 44px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+  }
+
+  .tabs button {
+    min-height: 58px;
+    font-size: 10px;
+  }
+
+  .tabs button span {
+    font-size: 16px;
+  }
+
+  .sheet {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    max-height: 88vh;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 18px 18px 0 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 360px) {
+  h1 {
+    font-size: 29px;
+  }
+
+  .tabs button {
+    font-size: 9px;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <main class="phone">
+      <section class="screen">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">MedScope</p>
+            <h1>Медичні досягнення</h1>
+            <p class="lead">Конференції, тези, новини, виступи та гіпотези з усього світу.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Перемкнути тему">
+              <span id="themeIcon">☾</span>
+            </button>
+            <div class="live-badge">Live research</div>
+          </div>
+        </header>
+
+        <section class="search-card">
+          <label>
+            <span>Пошук</span>
+            <input id="searchInput" type="search" placeholder="oncology, AI diagnostics, cardiology..." />
+          </label>
+          <div class="chips" id="topicChips"></div>
+        </section>
+
+        <nav class="tabs" aria-label="Основна навігація">
+          <button class="active" data-view="conferences" type="button"><span>⌁</span>Конференції</button>
+          <button data-view="fda" type="button"><span>✓</span>FDA</button>
+          <button data-view="pharma" type="button"><span>＋</span>Новинки</button>
+          <button data-view="cnl2" type="button"><span>◌</span>CNL2</button>
+          <button data-view="saved" type="button"><span>☆</span>Збережене</button>
+        </nav>
+
+        <section class="view active" id="conferences">
+          <div class="switch-row">
+            <div class="segmented">
+              <button class="active" data-status="upcoming" type="button">Плануються</button>
+              <button data-status="past" type="button">Проведені</button>
+            </div>
+            <button class="icon" id="refreshBtn" type="button" title="Оновити">↻</button>
+          </div>
+
+          <div class="filters">
+            <label>
+              <span>Регіон</span>
+              <select id="regionFilter"></select>
+            </label>
+            <label>
+              <span>Напрям</span>
+              <select id="specialtyFilter"></select>
+            </label>
+          </div>
+
+          <div class="hint" id="statusHint"></div>
+          <section class="list" id="conferenceList"></section>
+        </section>
+
+        <section class="view" id="fda">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">FDA news</p>
+              <h2>Що прийняли і для чого</h2>
+            </div>
+          </div>
+          <section class="list" id="fdaList"></section>
+        </section>
+
+        <section class="view" id="pharma">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Pharma & devices</p>
+              <h2>Ліки, БАДи, гаджети</h2>
+            </div>
+          </div>
+          <div class="category-tabs" id="innovationTabs">
+            <button class="active" data-category="drugs" type="button">Ліки</button>
+            <button data-category="supplements" type="button">БАДи</button>
+            <button data-category="gadgets" type="button">Гаджети</button>
+          </div>
+          <section class="list" id="innovationList"></section>
+        </section>
+
+        <section class="view" id="cnl2">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Batten disease</p>
+              <h2>Хвороба Баттена CNL2</h2>
+            </div>
+            <button class="secondary" id="showCnl2Analysis" type="button">Повний аналіз</button>
+          </div>
+          <section class="list" id="cnl2List"></section>
+        </section>
+
+        <section class="view" id="saved">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Library</p>
+              <h2>Збережене</h2>
+            </div>
+            <button class="secondary" id="clearSaved" type="button">Очистити</button>
+          </div>
+          <section class="list" id="savedList"></section>
+        </section>
+      </section>
+
+      <aside class="sheet hidden" id="sheet">
+        <button class="close" id="closeSheet" type="button">×</button>
+        <div id="sheetBody"></div>
+      </aside>
+    </main>
+
+    <script>
+const todayValue = "2026-05-17";
+
+const conferences = [
+  {
+    id: "asco-2026",
+    title: "ASCO Annual Meeting 2026",
+    start: "2026-05-29",
+    end: "2026-06-02",
+    city: "Chicago",
+    country: "USA",
+    region: "North America",
+    specialty: "Oncology",
+    level: "international",
+    organizer: "American Society of Clinical Oncology",
+    summary: "Головна світова подія з клінічної онкології, late-breaking trials, guideline updates і даних по нових комбінаціях терапій.",
+    sources: ["ASCO", "ClinicalTrials.gov", "PubMed"],
+    sourceLinks: ["https://www.asco.org", "https://clinicaltrials.gov", "https://pubmed.ncbi.nlm.nih.gov"],
+    talks: [
+      {
+        title: "Plenary session highlights",
+        summary: "Головні пленарні доповіді з результатами досліджень, які можуть змінити стандарти лікування у найближчий час.",
+      },
+      {
+        title: "Late-breaking abstracts",
+        summary: "Найсвіжіші результати клінічних досліджень, які додали до програми вже після основного відбору.",
+      },
+      {
+        title: "Cancer care equity tracks",
+        summary: "Сесії про доступність лікування, різницю між регіонами та бар'єри для пацієнтів.",
+      },
+    ],
+    papers: [
+      {
+        title: "Late-breaking oncology abstracts",
+        kind: "тези",
+        summary: "Добірка найважливіших абстрактів з новими результатами по виживаності, відповіді на лікування та токсичності.",
+        fullText:
+          "Матеріали ASCO зазвичай містять результати нових або проміжних клінічних досліджень: виживаність, відповідь на лікування, токсичність, якість життя та підгруповий аналіз. Для користувача важливо бачити не лише назву препарату, а й популяцію пацієнтів, фазу дослідження, контрольну групу і реальну величину ефекту.",
+        simple:
+          "Це не просто новини про нові ліки. Треба дивитися, кому саме вони допомогли, наскільки сильно і якою ціною по побічних ефектах.",
+        importantFor: ["онкологія", "клінічні дослідження", "персоналізована терапія"],
+      },
+    ],
+    hypotheses: ["Комбінації імунотерапії можуть ширше переходити в ранні стадії окремих пухлин."],
+  },
+  {
+    id: "esc-2026",
+    title: "ESC Congress 2026",
+    start: "2026-08-28",
+    end: "2026-08-31",
+    city: "Munich",
+    country: "Germany",
+    region: "Europe",
+    specialty: "Cardiology",
+    level: "international",
+    organizer: "European Society of Cardiology",
+    summary: "Кардіологія, серцева недостатність, аритмії, інтервенційна кардіологія, профілактика та цифровий моніторинг.",
+    sources: ["ESC", "European Heart Journal", "PubMed"],
+    sourceLinks: ["https://www.escardio.org", "https://academic.oup.com/eurheartj", "https://pubmed.ncbi.nlm.nih.gov"],
+    talks: [
+      { title: "Hot line trials", summary: "Найважливіші великі кардіологічні дослідження з потенційним впливом на клінічну практику." },
+      { title: "Guideline updates", summary: "Оновлення рекомендацій щодо серцевої недостатності, аритмій та профілактики." },
+      { title: "Digital cardiology sessions", summary: "Сесії про домашній моніторинг, wearables і цифрові маршрути пацієнта." },
+    ],
+    papers: [
+      {
+        title: "Hot line trials and guidelines",
+        kind: "статті/тези",
+        summary: "Матеріали по ключових кінцевих точках, нових рекомендаціях і клінічних висновках для повсякденної кардіології.",
+        fullText:
+          "Матеріали ESC часто впливають на щоденну практику: коли змінювати терапію серцевої недостатності, як оцінювати ризик аритмій, які пацієнти виграють від раннього втручання. У додатку ці матеріали мають зберігатися з коротким висновком, первинними кінцевими точками та рівнем доказовості.",
+        simple:
+          "ESC допомагає зрозуміти, які кардіологічні підходи вже достатньо доведені, щоб змінювати лікування, а які ще лишаються перспективними.",
+        importantFor: ["серцева недостатність", "аритмії", "профілактика інфаркту та інсульту"],
+      },
+    ],
+    hypotheses: ["Домашній цифровий моніторинг може змістити частину кардіологічного спостереження з клініки до пацієнта."],
+  },
+  {
+    id: "easd-2026",
+    title: "EASD Annual Meeting 2026",
+    start: "2026-09-21",
+    end: "2026-09-25",
+    city: "Vienna",
+    country: "Austria",
+    region: "Europe",
+    specialty: "Endocrinology",
+    level: "international",
+    organizer: "European Association for the Study of Diabetes",
+    summary: "Діабет, ожиріння, GLP-1/GIP терапії, кардіометаболічний ризик і технології контролю глюкози.",
+    sources: ["EASD", "Diabetologia", "PubMed"],
+    sourceLinks: ["https://www.easd.org", "https://link.springer.com/journal/125", "https://pubmed.ncbi.nlm.nih.gov"],
+    talks: [
+      { title: "Oral presentations", summary: "Усні доповіді з новими даними по діабету, ожирінню і метаболічному ризику." },
+      { title: "Industry symposia", summary: "Симпозіуми про нові препарати, але з потребою уважно відділяти маркетинг від доказів." },
+      { title: "Basic science sessions", summary: "Фундаментальні сесії про механізми інсулінорезистентності та метаболічної регуляції." },
+    ],
+    papers: [
+      {
+        title: "Cardiometabolic therapy updates",
+        kind: "тези",
+        summary: "Збірка тез про GLP-1/GIP препарати, вагу, серцево-судинні події та нефропротекцію.",
+        fullText:
+          "Дослідження інкретинових препаратів оцінюють не лише HbA1c, а й вагу, серцево-судинні події, функцію нирок, переносимість і довгострокове утримання ефекту. Для пацієнта важливо відрізняти естетичне зниження ваги від лікування метаболічного ризику.",
+        simple:
+          "Нові препарати для діабету та ваги важливі не тільки через цифру на вагах. Вони можуть впливати на серце, судини, нирки і ризик ускладнень.",
+        importantFor: ["діабет 2 типу", "ожиріння", "серцево-судинний ризик", "нирки"],
+      },
+    ],
+    hypotheses: ["Інкретинові препарати можуть стати платформою для ширшої кардіометаболічної медицини."],
+  },
+  {
+    id: "pfizer-oncology-summit-2026",
+    title: "Pfizer Oncology Medical Summit",
+    start: "2026-10-13",
+    end: "2026-10-14",
+    city: "New York",
+    country: "USA",
+    region: "North America",
+    specialty: "Oncology",
+    level: "pharma",
+    organizer: "Pfizer",
+    summary: "Фармацевтично організована освітня подія про онкологічні портфелі, safety updates і real-world evidence.",
+    sources: ["Company medical education", "ClinicalTrials.gov"],
+    sourceLinks: ["https://www.pfizer.com/science", "https://clinicaltrials.gov"],
+    talks: [
+      { title: "Pipeline sessions", summary: "Огляд кандидатів у розробці та пріоритетних напрямів онкологічного портфеля компанії." },
+      { title: "Real-world evidence", summary: "Матеріали про поведінку препаратів у реальній практиці поза жорсткими рамками RCT." },
+      { title: "Safety updates", summary: "Окремі сесії про побічні явища, переносимість і фармаконагляд." },
+    ],
+    papers: [
+      {
+        title: "Real-world oncology evidence",
+        kind: "матеріали симпозіуму",
+        summary: "Огляд реальної клінічної практики та її відмінностей від ідеальних умов реєстраційних досліджень.",
+        fullText:
+          "Фармацевтичні симпозіуми можуть містити корисні дані, але їх треба читати з позначкою джерела фінансування. Особливо важливо відділяти затверджені показання від pipeline-повідомлень, post-hoc аналізів і промоційних висновків.",
+        simple:
+          "Такі події можуть бути корисні, але треба чітко бачити, що вже доведено і дозволено, а що є інтересом компанії або ранньою гіпотезою.",
+        importantFor: ["онкологія", "фармаконагляд", "оцінка конфлікту інтересів"],
+      },
+    ],
+    hypotheses: ["Real-world evidence може швидше виявляти підгрупи пацієнтів з нетиповою відповіддю."],
+  },
+  {
+    id: "who-evidence-summit-2025",
+    title: "WHO Global Evidence-to-Policy Summit 2025",
+    start: "2025-11-06",
+    end: "2025-11-08",
+    city: "Geneva",
+    country: "Switzerland",
+    region: "Europe",
+    specialty: "Public health",
+    level: "international",
+    organizer: "World Health Organization",
+    summary: "Публічне здоров'я, доказова політика, вакцинація, епіднагляд і готовність систем охорони здоров'я.",
+    sources: ["WHO", "The Lancet", "Europe PMC"],
+    sourceLinks: ["https://www.who.int", "https://www.thelancet.com", "https://europepmc.org"],
+    talks: [
+      { title: "Evidence translation", summary: "Як перетворювати наукові дані на рішення для системи охорони здоров'я." },
+      { title: "Pandemic preparedness", summary: "Сесії про готовність до криз, запаси, маршрути і комунікацію." },
+      { title: "Health systems resilience", summary: "Обговорення стійкості системи до перевантажень та нерівності доступу." },
+    ],
+    papers: [
+      {
+        title: "Evidence-to-policy briefs",
+        kind: "політичні матеріали",
+        summary: "Короткі матеріали, які пояснюють, як доказову базу переводити в політики, закупівлі та протоколи.",
+        fullText:
+          "Матеріали evidence-to-policy описують, як перетворювати наукові дані на рішення: протоколи, закупівлі, вакцинацію, скринінг, маршрути пацієнта. Їхня цінність у тому, що вони оцінюють не лише ефективність, а й впровадження, вартість, справедливість доступу і ризики для системи.",
+        simple:
+          "Це міст між наукою і реальними рішеннями. Не достатньо знати, що щось працює; треба зрозуміти, чи можна це впровадити для людей.",
+        importantFor: ["публічне здоров'я", "вакцинація", "політика охорони здоров'я"],
+      },
+    ],
+    hypotheses: ["Швидші механізми доказової політики можуть скоротити час між відкриттям і впровадженням."],
+  },
+  {
+    id: "rsna-2025",
+    title: "RSNA 2025",
+    start: "2025-11-30",
+    end: "2025-12-04",
+    city: "Chicago",
+    country: "USA",
+    region: "North America",
+    specialty: "Radiology",
+    level: "international",
+    organizer: "Radiological Society of North America",
+    summary: "Медична візуалізація, AI-рішення, радіоміка, інтервенційна радіологія та обладнання.",
+    sources: ["RSNA", "Radiology", "PubMed"],
+    sourceLinks: ["https://www.rsna.org", "https://pubs.rsna.org/journal/radiology", "https://pubmed.ncbi.nlm.nih.gov"],
+    talks: [
+      { title: "AI showcase", summary: "Показ рішень на базі штучного інтелекту для аналізу медичних зображень." },
+      { title: "Scientific sessions", summary: "Наукові сесії з новими підходами до візуалізації та інтервенцій." },
+      { title: "Imaging informatics", summary: "Потоки про PACS, workflow, data pipelines і впровадження інструментів у практику." },
+    ],
+    papers: [
+      {
+        title: "AI imaging abstracts",
+        kind: "тези",
+        summary: "Тези про моделі AI, їх точність, зовнішню валідацію та реальний вплив на роботу лікаря.",
+        fullText:
+          "AI-матеріали в радіології зазвичай описують точність моделі, тип зображення, набір даних, зовнішню валідацію і вплив на робочий процес. Найсильніші роботи показують не тільки AUC, а й те, чи допомагає система лікарю швидше або точніше ухвалювати рішення.",
+        simple:
+          "Головне питання не в тому, чи AI красиво розпізнає картинку, а чи він реально допомагає лікарю і пацієнту.",
+        importantFor: ["радіологія", "AI-діагностика", "скринінг"],
+      },
+    ],
+    hypotheses: ["Мультимодальні AI-моделі можуть об'єднати зображення, лабораторні дані та клінічні записи."],
+  },
+  {
+    id: "ukraine-neuro-2025",
+    title: "Ukrainian Neurology Updates 2025",
+    start: "2025-09-18",
+    end: "2025-09-19",
+    city: "Kyiv",
+    country: "Ukraine",
+    region: "Europe",
+    specialty: "Neurology",
+    level: "local",
+    organizer: "Ukrainian clinical societies",
+    summary: "Місцевий фокус на неврологічній допомозі, рідкісних хворобах, реабілітації та маршруті пацієнта.",
+    sources: ["Local society pages", "PubMed", "Orphanet"],
+    sourceLinks: ["https://pubmed.ncbi.nlm.nih.gov", "https://www.orpha.net"],
+    talks: [
+      { title: "Rare disease routing", summary: "Доповіді про шлях пацієнта з рідкісною хворобою від симптомів до центру експертизи." },
+      { title: "Rehabilitation", summary: "Сесії про довготривалу підтримку, мультидисциплінарну команду і функціональні цілі." },
+      { title: "Epilepsy care", summary: "Обговорення моніторингу нападів, корекції лікування та маршруту неврологічного нагляду." },
+    ],
+    papers: [
+      {
+        title: "Rare neurological disease routing",
+        kind: "доповідь",
+        summary: "Практичний матеріал про побудову маршруту для сімей з рідкісними неврологічними захворюваннями.",
+        fullText:
+          "Для рідкісних неврологічних хвороб критично важлива не лише наявність терапії, а й маршрут: генетичне підтвердження, доступ до центру, моніторинг, реабілітація, паліативна підтримка і координація з родиною.",
+        simple:
+          "Навіть якщо лікування існує, сім'ї потрібен зрозумілий шлях: куди йти, що перевірити, як відстежувати стан і хто координує допомогу.",
+        importantFor: ["рідкісні хвороби", "неврологія", "реабілітація"],
+      },
+    ],
+    hypotheses: ["Національні маршрути можуть різко скоротити час до діагнозу для рідкісних хвороб."],
+  },
+  {
+    id: "asia-pacific-respirology-2025",
+    title: "Asia Pacific Congress of Respirology 2025",
+    start: "2025-11-13",
+    end: "2025-11-16",
+    city: "Seoul",
+    country: "South Korea",
+    region: "Asia-Pacific",
+    specialty: "Pulmonology",
+    level: "regional",
+    organizer: "Asian Pacific Society of Respirology",
+    summary: "Пульмонологія, астма, ХОЗЛ, інфекції дихальних шляхів та інтерстиційні захворювання легень.",
+    sources: ["APSR", "Respirology", "PubMed"],
+    sourceLinks: ["https://apsresp.org", "https://onlinelibrary.wiley.com/journal/14401843", "https://pubmed.ncbi.nlm.nih.gov"],
+    talks: [
+      { title: "Severe asthma", summary: "Сесії про фенотипи тяжкої астми і вибір таргетної терапії." },
+      { title: "COPD updates", summary: "Оновлення по ХОЗЛ, профілактиці загострень та комбінованій терапії." },
+      { title: "Respiratory infections", summary: "Потоки про респіраторні інфекції, довготривалі наслідки та захист груп ризику." },
+    ],
+    papers: [
+      {
+        title: "Severe asthma phenotyping",
+        kind: "тези",
+        summary: "Матеріал про те, як фенотипування впливає на вибір біологічної терапії при тяжкій астмі.",
+        fullText:
+          "Фенотипування астми допомагає зрозуміти, чи пацієнт потребує стандартної інгаляційної терапії, біологічного препарату або додаткового пошуку супутніх станів. Матеріали конференції важливі для персоналізації лікування тяжкої астми.",
+        simple:
+          "Астма не однакова у всіх. Якщо зрозуміти тип запалення, можна точніше підібрати лікування.",
+        importantFor: ["астма", "ХОЗЛ", "біологічна терапія"],
+      },
+    ],
+    hypotheses: ["Фенотипування астми може змінити вибір біологічної терапії у ширшій практиці."],
+  },
+];
+
+const fdaNews = [
+  {
+    id: "fda-novel-2026",
+    date: "2026-05-01",
+    title: "FDA Novel Drug Approvals 2026",
+    what: "Офіційний список нових молекул і терапій, схвалених FDA у 2026 році.",
+    simple: "Це сторінка, де видно, які нові ліки FDA дозволило використовувати і для яких показань.",
+    importantFor: ["лікарські засоби", "онкологія", "рідкісні хвороби", "регуляторні рішення"],
+    source: "FDA",
+    url: "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+  },
+  {
+    id: "fda-bio-2026",
+    date: "2026-05-10",
+    title: "2026 Biological Approvals",
+    what: "Біологічні продукти: вакцини, клітинні та генні терапії, біологічні ліки та інші BLA/PMA рішення.",
+    simple: "Це важливо, бо багато найновіших терапій уже не є класичними таблетками, а біологічними або генними продуктами.",
+    importantFor: ["генна терапія", "вакцини", "біологічні препарати"],
+    source: "FDA CBER",
+    url: "https://www.fda.gov/vaccines-blood-biologics/development-approval-process-cber/2026-biological-approvals",
+  },
+  {
+    id: "fda-rare",
+    date: "2026-03-04",
+    title: "Rare Disease Drug Approvals",
+    what: "Добірка FDA щодо схвалень для рідкісних захворювань.",
+    simple: "Для рідкісних хвороб кожне схвалення важливе, бо часто це перший або єдиний варіант лікування.",
+    importantFor: ["рідкісні хвороби", "педіатрія", "генетика"],
+    source: "FDA ARC Program",
+    url: "https://www.fda.gov/about-fda/accelerating-rare-disease-cures-arc-program/rare-disease-drug-approvals",
+  },
+  {
+    id: "fda-bizengri",
+    date: "2026-05-08",
+    title: "Bizengri для NRG1 fusion-positive cholangiocarcinoma",
+    what: "FDA повідомила про схвалення препарату для ультрарідкісного агресивного раку жовчних проток з NRG1 fusion.",
+    simple: "Це приклад дуже точного лікування: спершу шукають конкретну генетичну зміну пухлини, а потім підбирають терапію під неї.",
+    importantFor: ["онкологія", "таргетна терапія", "молекулярна діагностика"],
+    source: "FDA Newsroom",
+    url: "https://www.fda.gov/news-events/fda-newsroom",
+  },
+];
+
+const innovations = {
+  drugs: [
+    {
+      id: "gene-therapy",
+      title: "Генні терапії для рідкісних хвороб",
+      summary: "Підхід, де лікування націлене на причину хвороби на рівні гена або експресії білка.",
+      simple: "Ідея не просто зменшити симптоми, а виправити або компенсувати поломку, яка запускає хворобу.",
+      importantFor: ["рідкісні генетичні хвороби", "неврологія", "офтальмологія", "слух"],
+    },
+    {
+      id: "glp",
+      title: "Інкретинові препарати нового покоління",
+      summary: "GLP-1/GIP та інші метаболічні препарати розширюють роль за межі контролю глюкози.",
+      simple: "Це ліки, які можуть впливати на вагу, апетит, цукор, серце і метаболічний ризик.",
+      importantFor: ["діабет 2 типу", "ожиріння", "кардіометаболічний ризик"],
+    },
+  ],
+  supplements: [
+    {
+      id: "evidence-supplements",
+      title: "БАДи з доказовою перевіркою",
+      summary: "У додатку БАДи треба показувати окремо від ліків: склад, доза, якість доказів, ризики взаємодій.",
+      simple: "БАД не дорівнює лікам. Його треба оцінювати за доказами, безпекою і тим, чи не заважає він основному лікуванню.",
+      importantFor: ["самодогляд", "нутриціологія", "безпека пацієнта"],
+    },
+    {
+      id: "microbiome",
+      title: "Мікробіомні продукти",
+      summary: "З'являється більше продуктів, які обіцяють вплив на кишковий мікробіом, але рівень доказів дуже різний.",
+      simple: "Не кожен пробіотик має однакову дію. Важливі штам, доза, стан людини і реальні клінічні дані.",
+      importantFor: ["гастроентерологія", "імунітет", "антибіотик-асоційовані стани"],
+    },
+  ],
+  gadgets: [
+    {
+      id: "cgm",
+      title: "Безперервний моніторинг глюкози",
+      summary: "CGM-сенсори допомагають бачити не одиничний цукор, а тренди протягом дня і ночі.",
+      simple: "Людина бачить, як їжа, сон, стрес і ліки впливають на глюкозу в реальному часі.",
+      importantFor: ["діабет", "метаболічне здоров'я", "самоконтроль"],
+    },
+    {
+      id: "wearables",
+      title: "Носимі пристрої для серця і сну",
+      summary: "Годинники, кільця та патчі можуть відстежувати пульс, ритм, сон, SpO2 і активність.",
+      simple: "Це не заміна лікаря, але може раніше показати зміну стану або допомогти побачити закономірності.",
+      importantFor: ["аритмії", "сон", "реабілітація", "профілактика"],
+    },
+    {
+      id: "home-diagnostics",
+      title: "Домашні діагностичні гаджети",
+      summary: "Тонометри, портативні ЕКГ, пульсоксиметри, домашні тести і connected devices формують домашній моніторинг.",
+      simple: "Людина може збирати дані вдома, а лікар бачить динаміку, а не одну випадкову цифру на прийомі.",
+      importantFor: ["гіпертонія", "кардіологія", "хронічні стани"],
+    },
+  ],
+};
+
+const cnl2Projects = [
+  {
+    id: "nejm-2018-pivotal",
+    number: "№1",
+    status: "доведено",
+    phase: "Pivotal / ICV-ERT",
+    updated: false,
+    title: "Pivotal Trial: ICV cerliponase alfa",
+    citation: "NEJM 2018",
+    owner: "Angela Schulz, Hamburg CLN2 Study Group + BioMarin",
+    summary:
+      "Перше ключове дослідження, яке показало, що інтравентрикулярна ферментозамісна терапія TPP1 може сповільнювати втрату моторної та мовної функції при CLN2.",
+    keyFinding: "Ризик клінічного погіршення був різко нижчим порівняно з природним перебігом; саме ці дані стали основою для схвалення Brineura FDA.",
+    why: "Це фундамент: доказ, що доставка ферменту прямо в ліквор може змінювати перебіг CLN2, а не лише підтримувати симптоми.",
+    track: ["оновлення FDA label", "довгострокові дані безпеки", "порівняння з новими gene therapy підходами"],
+    source: "NEJM / UCL Discovery / BioMarin",
+    url: "https://discovery.ucl.ac.uk/10050784/",
+  },
+  {
+    id: "lancet-2024-extension",
+    number: "№2",
+    status: "довгостроково",
+    phase: "5-річне розширення",
+    updated: false,
+    title: "5-річне open-label extension Brineura",
+    citation: "Lancet Neurology 2024",
+    owner: "CLN2 Study Group + BioMarin",
+    summary:
+      "Розширене спостереження показало, що ефект cerliponase alfa зберігається приблизно 5 років, а тривале введення має керований профіль безпеки.",
+    keyFinding: "Терапія сповільнює прогресування протягом років, але не зупиняє хворобу повністю.",
+    why: "Це дає реалістичну рамку очікувань: Brineura важлива, але потреба в кращих або комбінованих підходах залишається.",
+    track: ["10-річні дані", "зір і нейрокогнітивні наслідки", "побічні явища при довгому ICV-доступі"],
+    source: "Lancet Neurology / PubMed",
+    url: "https://pubmed.ncbi.nlm.nih.gov/38101903/",
+  },
+  {
+    id: "frontiers-2025-real-world",
+    number: "№3",
+    status: "реальна практика",
+    phase: "Real-world Hamburg",
+    updated: true,
+    title: "48 пацієнтів у реальній практиці Гамбурга",
+    citation: "Frontiers in Neurology 2025",
+    owner: "Angela Schulz, Miriam Nickel, UKE Hamburg + BioMarin",
+    summary:
+      "Дані DEM-CHILD і гамбурзького досвіду показали ефективність ICV-ERT у звичайній клінічній практиці, а не лише в суворо відібраному pivotal trial.",
+    keyFinding: "У matched analysis ризик незворотного 2-бального падіння ML score або score 0 був значно нижчим; HR 0.08 проти natural history.",
+    why: "Підтверджує, що ефект Brineura не був лише результатом відбору пацієнтів у клінічному дослідженні.",
+    track: ["нові real-world когорти", "результати у молодших дітей", "ускладнення пристрою і інфекційні ризики"],
+    source: "Frontiers in Neurology",
+    url: "https://www.frontiersin.org/articles/10.3389/fneur.2025.1516026/full",
+  },
+  {
+    id: "aav2-20-year",
+    number: "№4",
+    status: "proof of principle",
+    phase: "AAV2 CNS gene therapy",
+    updated: false,
+    title: "Columbia/Cornell AAV2: 20-річний аналіз",
+    citation: "Human Gene Therapy 2025",
+    owner: "Weill Cornell / Columbia gene therapy group",
+    summary:
+      "Перша генна терапія CLN2 у людини почалась у 2004 році: AAV2-вектор вводили безпосередньо в ЦНС 10 дітям.",
+    keyFinding: "3 з 10 дітей прожили в середньому приблизно до 23 років, тобто суттєво довше за типовий природний перебіг; ефект був неоднорідним.",
+    why: "Це перший сильний proof of principle для CLN2 gene therapy: доставка гена може мати довгостроковий біологічний сенс, але потрібна краща доставка.",
+    track: ["пояснення різниці між long survivors і typical survivors", "вплив віку та об'єму шлуночків", "уроки для AAV9/AAV.Ep+ програм"],
+    source: "Human Gene Therapy / Weill Cornell",
+    url: "https://geneticmedicine.weill.cornell.edu/news/groundbreaking-20-year-study-gene-therapy-cln2-disease-shows-promising-results-regarding-increased",
+  },
+  {
+    id: "gosh-eye-2024",
+    number: "№5",
+    status: "зір",
+    phase: "Intravitreal ERT",
+    updated: true,
+    title: "GOSH/UCL інтравітреальна ERT для очей",
+    citation: "Eye 2024 / UCL News",
+    owner: "Great Ormond Street Hospital + UCL",
+    summary:
+      "Команда GOSH/UCL тестує введення TPP1 прямо в око, використовуючи залишок Brineura після мозкової інфузії, щоб спробувати захистити зір.",
+    keyFinding: "Молодші діти зберігали більше зору або структури сітківки у лікованому оці порівняно з нелікованим; фінансування частково зібрали сім'ї пацієнтів.",
+    why: "Brineura в мозок не вирішує повністю проблему втрати зору, тому очний напрям може закрити окрему критичну прогалину.",
+    track: ["публікації Eye/Ophthalmology", "вік початку лікування", "безпека повторних інтравітреальних ін'єкцій", "чи стане це стандартом"],
+    source: "UCL News / GOSH",
+    url: "https://www.ucl.ac.uk/news/2024/nov/new-hope-prevent-blindness-children-rare-genetic-disease",
+  },
+  {
+    id: "rgx-181",
+    number: "№6",
+    status: "клінічна gene therapy",
+    phase: "AAV9 / Brazil",
+    updated: true,
+    title: "RGX-181 AAV9 gene therapy",
+    citation: "REGENXBIO 2022-",
+    owner: "REGENXBIO",
+    summary:
+      "RGX-181 - одноразова AAV9-терапія, що доставляє ген TPP1, щоб нейрони виробляли фермент самостійно. Перші клінічні дані повідомляли у педіатричного пацієнта з CLN2.",
+    keyFinding: "Компанія повідомляла про фізіологічно значущу експресію TPP1 і можливість скорочення потреби в регулярних ERT-інфузіях.",
+    why: "Це перехід від постійної замісної терапії до потенційно довшої одноразової корекції ферментного дефіциту.",
+    track: ["кількість пролікованих дітей", "CSF TPP1 рівні", "зменшення ERT-інфузій", "імунна безпека AAV9", "регуляторний статус"],
+    source: "REGENXBIO",
+    url: "https://regenxbio.gcs-web.com/news-releases/news-release-details/initial-clinical-data-first-pediatric-cln2-patient-dosed-rgx-181",
+  },
+  {
+    id: "lts-101",
+    number: "№7",
+    status: "IND cleared",
+    phase: "AAV.Ep+",
+    updated: true,
+    title: "LTS-101 від Latus Bio",
+    citation: "FDA IND clearance Dec 2025",
+    owner: "Latus Bio",
+    summary:
+      "LTS-101 - новий AAV.Ep+ gene therapy кандидат для CNS-проявів CLN2. FDA надала IND clearance, а також fast track, orphan drug і rare pediatric disease designations.",
+    keyFinding: "Перше введення людині очікується після IND clearance; компанія анонсує рух до клініки у 2026 році.",
+    why: "Це одна з найважливіших нових програм, бо новий капсид може потенційно покращити доставку в ЦНС.",
+    track: ["старт першого dosing", "ClinicalTrials.gov реєстрація", "ASGCT 2026 дані", "доза і маршрут введення", "перші safety signals"],
+    source: "Latus Bio / BusinessWire / BioWorld",
+    url: "https://www.latusbio.com/news-publications",
+  },
+  {
+    id: "plx-200",
+    number: "№8",
+    status: "Fast Track / IND",
+    phase: "oral small molecule",
+    updated: true,
+    title: "PLX-200 від Polaryx Therapeutics",
+    citation: "FDA Fast Track 2026 / SOTERIA Phase 2",
+    owner: "Polaryx Therapeutics",
+    summary:
+      "PLX-200 - пероральний маломолекулярний кандидат Polaryx для CLN2 та інших лізосомальних хвороб накопичення. Програма включає SOTERIA Phase 2 basket trial для CLN2, CLN3, Krabbe disease і Sandhoff disease, а також окремий IND-approved потенційно pivotal CLN2 trial.",
+    keyFinding: "FDA надала PLX-200 Fast Track для CLN2; Polaryx повідомляє про safe-to-proceed/IND основу для клінічного вивчення і планує старт SOTERIA у другій половині 2026 року.",
+    why: "Це важливо, бо PLX-200 - не інфузія в мозок і не AAV gene therapy, а потенційно більш зручний пероральний підхід, який може доповнювати або змінювати маршрут лікування, якщо покаже клінічну активність.",
+    track: ["старт SOTERIA", "реєстрація ClinicalTrials.gov", "дані безпеки і переносимості", "чи буде окремий pivotal CLN2 trial", "вплив на TPP1/клінічні шкали", "чи тестуватимуть комбінацію з Brineura"],
+    source: "Polaryx Therapeutics / GlobeNewswire",
+    url: "https://polaryx.com/clinical-trial/",
+  },
+];
+
+const topics = ["CLN2", "FDA", "oncology", "gene therapy", "AI diagnostics", "diabetes"];
+const levelLabels = {
+  local: "місцева",
+  regional: "регіональна",
+  international: "міжнародна",
+  pharma: "фарма-компанія",
+};
+
+const state = {
+  view: "conferences",
+  status: "upcoming",
+  query: "",
+  region: "All",
+  specialty: "All",
+  innovationCategory: "drugs",
+  theme: localStorage.getItem("medscope.theme") || "light",
+  saved: JSON.parse(localStorage.getItem("medscope.saved") || "[]"),
+};
+
+const $ = (selector) => document.querySelector(selector);
+const $ = (selector) => Array.from(document.querySelectorAll(selector));
+
+function today() {
+  return new Date(`${todayValue}T00:00:00`);
+}
+
+function formatDate(start, end = start) {
+  const options = { month: "short", day: "numeric", year: "numeric" };
+  const a = new Date(`${start}T00:00:00`).toLocaleDateString("uk-UA", options);
+  const b = new Date(`${end}T00:00:00`).toLocaleDateString("uk-UA", options);
+  return start === end ? a : `${a} - ${b}`;
+}
+
+function conferenceStatus(item) {
+  return new Date(`${item.end}T23:59:59`) >= today() ? "upcoming" : "past";
+}
+
+function unique(values) {
+  return ["All", ...Array.from(new Set(values)).sort()];
+}
+
+function queryIncludes(item, fields) {
+  const q = state.query.trim().toLowerCase();
+  if (!q) return true;
+  return fields.map((field) => item[field] || "").join(" ").toLowerCase().includes(q);
+}
+
+function renderTopics() {
+  $("#topicChips").innerHTML = topics.map((topic) => `<button class="chip" type="button" data-topic="${topic}">${topic}</button>`).join("");
+}
+
+function renderFilters() {
+  $("#regionFilter").innerHTML = unique(conferences.map((item) => item.region))
+    .map((value) => `<option ${value === state.region ? "selected" : ""}>${value}</option>`)
+    .join("");
+  $("#specialtyFilter").innerHTML = unique(conferences.map((item) => item.specialty))
+    .map((value) => `<option ${value === state.specialty ? "selected" : ""}>${value}</option>`)
+    .join("");
+}
+
+function filteredConferences() {
+  return conferences
+    .filter((item) => conferenceStatus(item) === state.status)
+    .filter((item) => state.region === "All" || item.region === state.region)
+    .filter((item) => state.specialty === "All" || item.specialty === state.specialty)
+    .filter((item) => queryIncludes(item, ["title", "city", "country", "specialty", "summary", "organizer"]))
+    .sort((a, b) => {
+      const diff = new Date(a.start) - new Date(b.start);
+      return state.status === "upcoming" ? diff : -diff;
+    });
+}
+
+function renderConferences() {
+  const list = filteredConferences();
+  $("#statusHint").textContent =
+    state.status === "upcoming"
+      ? "Плановані конференції відсортовані від найближчих. Колір показує рівень події: місцева, регіональна, міжнародна або фарма."
+      : "Проведені конференції мають інший колір кнопки деталей. Усередині можна читати матеріали повністю і просити просте пояснення.";
+
+  $("#conferenceList").innerHTML =
+    list.length === 0 ? `<div class="empty">Нічого не знайдено. Спробуйте інший регіон, напрям або ширший запит.</div>` : list.map(renderConferenceCard).join("");
+}
+
+function renderConferenceCard(item) {
+  const statusClass = state.status === "past" ? "past-actions" : "";
+  return `
+    <article class="card level-${item.level}">
+      <div class="meta-row">
+        <span class="date">${formatDate(item.start, item.end)}</span>
+        <span class="tag level-tag">${levelLabels[item.level]}</span>
+        <span class="tag region">${item.region}</span>
+      </div>
+      <h3>${item.title}</h3>
+      <p>${item.city}, ${item.country} · ${item.specialty}</p>
+      <p>${item.summary}</p>
+      <div class="source-row">${item.sources.map((source) => `<span class="tag">${source}</span>`).join("")}</div>
+      <div class="card-actions ${statusClass}">
+        <button type="button" data-open-conference="${item.id}">${state.status === "past" ? "Читати матеріали" : "Деталі"}</button>
+        <button class="secondary" type="button" data-save-conference="${item.id}">Зберегти</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderFda() {
+  const list = fdaNews.filter((item) => queryIncludes(item, ["title", "what", "simple"]));
+  $("#fdaList").innerHTML = list
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .map(
+      (item) => `
+      <article class="card level-international">
+        <div class="meta-row"><span class="date">${formatDate(item.date)}</span><span class="tag">FDA</span></div>
+        <h3>${item.title}</h3>
+        <p>${item.what}</p>
+        <div class="plain-box"><strong>Зрозуміло:</strong> ${item.simple}</div>
+        <p><strong>Важливо для:</strong> ${item.importantFor.join(", ")}.</p>
+        <div class="card-actions"><button type="button" data-open-fda="${item.id}">Деталі</button><button class="secondary" type="button" data-save-fda="${item.id}">Зберегти</button></div>
+      </article>
+    `,
+    )
+    .join("");
+}
+
+function renderInnovations() {
+  const list = innovations[state.innovationCategory].filter((item) => queryIncludes(item, ["title", "summary", "simple"]));
+  $("#innovationList").innerHTML = list
+    .map(
+      (item) => `
+      <article class="card level-regional">
+        <h3>${item.title}</h3>
+        <p>${item.summary}</p>
+        <div class="plain-box"><strong>Зрозуміло:</strong> ${item.simple}</div>
+        <p><strong>Для чого важливо:</strong> ${item.importantFor.join(", ")}.</p>
+        <div class="card-actions"><button type="button" data-open-innovation="${item.id}">Деталі</button><button class="secondary" type="button" data-save-innovation="${item.id}">Зберегти</button></div>
+      </article>
+    `,
+    )
+    .join("");
+}
+
+function renderCnl2() {
+  const list = cnl2Projects.filter((item) => queryIncludes(item, ["title", "summary", "owner", "phase", "citation", "keyFinding"]));
+  $("#cnl2List").innerHTML = list
+    .map(
+      (item) => `
+      <article class="card ${item.updated ? "updated-card" : "level-local"}">
+        <div class="meta-row">
+          <span class="tag">${item.number}</span>
+          <span class="tag">${item.status}</span>
+          <span class="tag region">${item.phase}</span>
+          ${item.updated ? `<span class="tag update">оновлення</span>` : ""}
+        </div>
+        <h3>${item.title}</h3>
+        <p>${item.citation} · ${item.owner}</p>
+        <p>${item.summary}</p>
+        <div class="plain-box"><strong>Ключовий результат:</strong> ${item.keyFinding}</div>
+        <p><strong>Чому важливо:</strong> ${item.why}</p>
+        <div class="card-actions"><button type="button" data-open-cnl2="${item.id}">Читати</button><button class="secondary" type="button" data-save-cnl2="${item.id}">Зберегти</button></div>
+      </article>
+    `,
+    )
+    .join("") || `<div class="empty">За цим запитом CNL2-проєктів не знайдено.</div>`;
+}
+
+function renderSaved() {
+  $("#savedList").innerHTML =
+    state.saved.length === 0
+      ? `<div class="empty">Тут будуть конференції, FDA-новини, фарма-новинки та CNL2-проєкти, які ви збережете.</div>`
+      : state.saved
+          .map(
+            (item) => `
+      <article class="card">
+        <span class="tag">${item.kind}</span>
+        <h3>${item.title}</h3>
+        <p>${item.summary}</p>
+      </article>
+    `,
+          )
+          .join("");
+}
+
+function applyTheme() {
+  document.body.dataset.theme = state.theme;
+  $("#themeIcon").textContent = state.theme === "dark" ? "☼" : "☾";
+  $("#themeToggle").setAttribute("aria-label", state.theme === "dark" ? "Увімкнути денну тему" : "Увімкнути нічну тему");
+}
+
+function renderSourceLink(url, label = url) {
+  return `<a class="source-link" href="${url}" rel="noreferrer">${label}</a>`;
+}
+
+function sourceLinks(item) {
+  if (!item.sourceLinks?.length) return "";
+  return `<div class="detail-block"><h4>Джерела</h4><ul>${item.sourceLinks.map((url) => `<li>${renderSourceLink(url)}</li>`).join("")}</ul></div>`;
+}
+
+function openConference(id) {
+  const item = conferences.find((conference) => conference.id === id);
+  if (!item) return;
+  const talks = item.talks
+    .map(
+      (talk) => `
+      <article class="paper compact-paper">
+        <p class="eyebrow">виступ</p>
+        <h3>${talk.title}</h3>
+        <p>${talk.summary}</p>
+      </article>
+    `,
+    )
+    .join("");
+  const papers = item.papers
+    .map(
+      (paper, index) => `
+      <article class="paper">
+        <p class="eyebrow">${paper.kind}</p>
+        <h3>${paper.title}</h3>
+        <div class="plain-box"><strong>Короткий зміст:</strong> ${paper.summary}</div>
+        <p>${paper.fullText}</p>
+        <button class="secondary explain-button" type="button" data-explain="${index}">Пояснити зрозумілою мовою з виділенням основного</button>
+        <div class="plain-box hidden" id="explain-${index}">
+          <strong>Основне:</strong> ${paper.simple}
+          <br><strong>Важливо для:</strong> ${paper.importantFor.join(", ")}.
+        </div>
+      </article>
+    `,
+    )
+    .join("");
+
+  $("#sheetBody").innerHTML = `
+    <p class="eyebrow">${levelLabels[item.level]} · ${item.organizer}</p>
+    <h2>${item.title}</h2>
+    <p class="lead">${formatDate(item.start, item.end)} · ${item.city}, ${item.country}</p>
+    <div class="detail-block"><h4>Новини та контекст</h4><ul><li>${item.summary}</li></ul></div>
+    <div class="detail-block"><h4>Усі виступи та доповіді конференції</h4>${talks}</div>
+    <div class="detail-block"><h4>Усі статті та тези конференції</h4>${papers}</div>
+    <div class="detail-block"><h4>Гіпотези</h4><ul>${item.hypotheses.map((hypothesis) => `<li>${hypothesis}</li>`).join("")}</ul></div>
+    <div class="plain-box"><strong>Важливо для сфер/станів:</strong> ${item.papers.flatMap((paper) => paper.importantFor).join(", ")}.</div>
+    ${sourceLinks(item)}
+  `;
+  $("#sheet").classList.remove("hidden");
+}
+
+function openSimpleRecord(title, body, simple, importantFor, url) {
+  $("#sheetBody").innerHTML = `
+    <h2>${title}</h2>
+    <p class="lead">${body}</p>
+    <div class="plain-box"><strong>Пояснення просто:</strong> ${simple}</div>
+    <div class="detail-block"><h4>Для чого важливо</h4><ul>${importantFor.map((item) => `<li>${item}</li>`).join("")}</ul></div>
+    ${url ? `<div class="detail-block"><h4>Джерело</h4><ul><li>${renderSourceLink(url)}</li></ul></div>` : ""}
+  `;
+  $("#sheet").classList.remove("hidden");
+}
+
+function openCnl2Project(id) {
+  const item = cnl2Projects.find((project) => project.id === id);
+  if (!item) return;
+  $("#sheetBody").innerHTML = `
+    <p class="eyebrow">${item.number} · ${item.phase}</p>
+    <h2>${item.title}</h2>
+    <p class="lead">${item.citation} · ${item.owner}</p>
+    <div class="detail-block"><h4>Що це</h4><ul><li>${item.summary}</li></ul></div>
+    <div class="plain-box"><strong>Основне:</strong> ${item.keyFinding}</div>
+    <div class="detail-block"><h4>Чому це важливо</h4><ul><li>${item.why}</li></ul></div>
+    <div class="detail-block"><h4>Що відстежувати далі</h4><ul>${item.track.map((point) => `<li>${point}</li>`).join("")}</ul></div>
+    <div class="detail-block"><h4>Джерело</h4><ul><li>${renderSourceLink(item.url, item.source)}</li></ul></div>
+  `;
+  $("#sheet").classList.remove("hidden");
+}
+
+function openCnl2Analysis() {
+  $("#sheetBody").innerHTML = `
+    <p class="eyebrow">Повний аналіз</p>
+    <h2>Хвороба Баттена CLN2</h2>
+    <p class="lead">CLN2 - рідкісне нейродегенеративне захворювання, пов'язане з дефіцитом ферменту TPP1. Типово проявляється у ранньому дитинстві судомами, втратою мовних і моторних навичок, порушенням зору та прогресивною втратою функцій.</p>
+    <div class="detail-block"><h4>Карта доказів</h4><ul>${cnl2Projects.map((item) => `<li>${item.number}: ${item.title} - ${item.keyFinding}</li>`).join("")}</ul></div>
+    <div class="detail-block"><h4>Що вже доведено</h4><ul><li>ICV-ERT Brineura сповільнює моторно-мовне погіршення і має довгострокові дані.</li><li>Real-world дані підтверджують ефект поза клінічним відбором.</li><li>Очна терапія окремо важлива, бо зір лишається слабким місцем системної/ICV терапії.</li></ul></div>
+    <div class="detail-block"><h4>Що зараз найважливіше відстежувати</h4><ul><li>RGX-181: скільки дітей проліковано, чи справді зменшується потреба в ERT і який профіль безпеки.</li><li>LTS-101: старт першого введення людині після IND clearance, маршрут введення, доза, перші safety/biomarker дані.</li><li>GOSH/UCL eye ERT: чи збереження зору підтвердиться у більшої кількості дітей.</li></ul></div>
+    <div class="plain-box"><strong>Головне:</strong> Brineura вже змінила перебіг CLN2, але не зупиняє хворобу повністю. Найбільша надія зараз - краща доставка TPP1 через gene therapy та окремий захист зору.</div>
+  `;
+  $("#sheet").classList.remove("hidden");
+}
+
+function saveItem(kind, item) {
+  if (!item) return;
+  const record = { id: `${kind}:${item.id}`, kind, title: item.title, summary: item.summary || item.what };
+  if (!state.saved.some((saved) => saved.id === record.id)) {
+    state.saved.unshift(record);
+    localStorage.setItem("medscope.saved", JSON.stringify(state.saved));
+  }
+  renderSaved();
+}
+
+function rerenderAll() {
+  renderConferences();
+  renderFda();
+  renderInnovations();
+  renderCnl2();
+  renderSaved();
+}
+
+function bindEvents() {
+  $("#searchInput").addEventListener("input", (event) => {
+    state.query = event.target.value;
+    rerenderAll();
+  });
+
+  $("#themeToggle").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("medscope.theme", state.theme);
+    applyTheme();
+  });
+
+  $(".tabs button").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.view = button.dataset.view;
+      $(".tabs button").forEach((tab) => tab.classList.toggle("active", tab === button));
+      $(".view").forEach((view) => view.classList.toggle("active", view.id === state.view));
+    });
+  });
+
+  $(".segmented button").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.status = button.dataset.status;
+      $(".segmented button").forEach((item) => item.classList.toggle("active", item === button));
+      renderConferences();
+    });
+  });
+
+  $("#regionFilter").addEventListener("change", (event) => {
+    state.region = event.target.value;
+    renderConferences();
+  });
+
+  $("#specialtyFilter").addEventListener("change", (event) => {
+    state.specialty = event.target.value;
+    renderConferences();
+  });
+
+  $("#topicChips").addEventListener("click", (event) => {
+    const topic = event.target.dataset.topic;
+    if (!topic) return;
+    state.query = topic;
+    $("#searchInput").value = topic;
+    $(".chip").forEach((chip) => chip.classList.toggle("active", chip.dataset.topic === topic));
+    rerenderAll();
+  });
+
+  $("#innovationTabs").addEventListener("click", (event) => {
+    const category = event.target.dataset.category;
+    if (!category) return;
+    state.innovationCategory = category;
+    $("#innovationTabs button").forEach((button) => button.classList.toggle("active", button.dataset.category === category));
+    renderInnovations();
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (target.closest("a[href]")) return;
+    if (target.dataset.openConference) openConference(target.dataset.openConference);
+    if (target.dataset.saveConference) saveItem("конференція", conferences.find((item) => item.id === target.dataset.saveConference));
+    if (target.dataset.openFda) {
+      const item = fdaNews.find((news) => news.id === target.dataset.openFda);
+      openSimpleRecord(item.title, item.what, item.simple, item.importantFor, item.url);
+    }
+    if (target.dataset.saveFda) saveItem("FDA", fdaNews.find((item) => item.id === target.dataset.saveFda));
+    if (target.dataset.openInnovation) {
+      const item = Object.values(innovations).flat().find((record) => record.id === target.dataset.openInnovation);
+      openSimpleRecord(item.title, item.summary, item.simple, item.importantFor);
+    }
+    if (target.dataset.saveInnovation) {
+      const item = Object.values(innovations).flat().find((record) => record.id === target.dataset.saveInnovation);
+      saveItem("новинка", item);
+    }
+    if (target.dataset.openCnl2) {
+      openCnl2Project(target.dataset.openCnl2);
+    }
+    if (target.dataset.saveCnl2) saveItem("CNL2", cnl2Projects.find((item) => item.id === target.dataset.saveCnl2));
+    if (target.dataset.explain) {
+      const box = $(`#explain-${target.dataset.explain}`);
+      if (box) box.classList.toggle("hidden");
+    }
+  });
+
+  $("#closeSheet").addEventListener("click", () => $("#sheet").classList.add("hidden"));
+  $("#clearSaved").addEventListener("click", () => {
+    state.saved = [];
+    localStorage.removeItem("medscope.saved");
+    renderSaved();
+  });
+  $("#showCnl2Analysis").addEventListener("click", openCnl2Analysis);
+  $("#refreshBtn").addEventListener("click", rerenderAll);
+}
+
+renderTopics();
+renderFilters();
+applyTheme();
+rerenderAll();
+bindEvents();
+
+    </script>
+  </body>
+</html>
